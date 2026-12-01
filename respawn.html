@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="RESPAWN؛ مرکز ابزارهای هوشمند برای یادگیری، خلاقیت و بهره‌وری.">
+<title>RESPAWN | AI Studio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+:root{--bg:#08090f;--panel:#10121d;--panel2:#151827;--line:#25283a;--text:#f4f5ff;--muted:#9ba0b8;--purple:#9b6cff;--cyan:#54d9e8;--pink:#f16ac7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#30205255,transparent 35%),radial-gradient(ellipse at 5% 30%,#12313a33,transparent 30%),var(--bg);color:var(--text);font-family:'Vazirmatn',Tahoma,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:0 24px}
+header{height:78px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;position:sticky;top:0;background:#090a11dd;backdrop-filter:blur(18px);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;width:100%}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:white;font-weight:900;letter-spacing:2px;font-size:23px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--cyan));display:grid;place-items:center;color:#080910;font-size:21px;box-shadow:0 0 25px #9b6cff55}.navlinks{display:flex;gap:25px}.navlinks a{color:var(--muted);text-decoration:none;font-size:13px}.navlinks a:hover{color:white}.status{border:1px solid #4bd8a544;background:#4bd8a411;color:#72e6b2;border-radius:30px;padding:7px 12px;font-size:11px}
+.hero{text-align:center;padding:83px 0 55px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#c5a9ff;border:1px solid #9b6cff44;background:#9b6cff12;padding:7px 14px;border-radius:30px;font-size:12px}.pulse{width:7px;height:7px;background:#a77aff;border-radius:50%;box-shadow:0 0 12px #a77aff}.hero h1{font-size:clamp(48px,9vw,88px);line-height:1;margin:24px 0 16px;letter-spacing:5px;font-weight:900;background:linear-gradient(100deg,#fff 15%,#b99aff 52%,#65e6ed 90%);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:620px;margin:0 auto 28px;line-height:2;font-size:15px}.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:700;transition:.2s}.btn-primary{background:linear-gradient(110deg,var(--purple),#6b8cff);color:white;box-shadow:0 8px 30px #8765e833}.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.1)}.btn-ghost{background:#ffffff08;border:1px solid var(--line);color:white}.btn-ghost:hover{background:#ffffff12}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:28px 0 17px}.section-head h2{font-size:22px;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.tool{background:linear-gradient(145deg,#151827,#0f111b);border:1px solid var(--line);border-radius:18px;padding:21px;text-align:right;transition:.22s;position:relative;overflow:hidden}.tool:before{content:"";position:absolute;width:130px;height:130px;left:-65px;top:-75px;border-radius:50%;background:var(--glow,#9b6cff);filter:blur(70px);opacity:.2}.tool:hover{transform:translateY(-4px);border-color:#8e72d977}.tool-icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:21px;background:#9b6cff1c;margin-bottom:15px}.tool h3{margin:0 0 7px;font-size:16px}.tool p{margin:0;color:var(--muted);font-size:12px;line-height:1.9;min-height:46px}.tool button{margin-top:16px;background:transparent;border:0;color:#c6aaff;font-size:12px;padding:0}.workspace{margin:55px 0 30px;background:linear-gradient(145deg,#151827,#0c0e17);border:1px solid var(--line);border-radius:22px;padding:25px;scroll-margin-top:95px}.workspace-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.workspace-top h2{margin:0;font-size:20px}.tag{font-size:11px;color:#72e6b2;background:#4bd8a411;border:1px solid #4bd8a433;padding:5px 10px;border-radius:20px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab{border:1px solid var(--line);background:#ffffff05;color:var(--muted);border-radius:10px;padding:8px 13px;font-size:12px}.tab.active{background:#9b6cff22;border-color:#9b6cff88;color:#d7c5ff}.field-label{display:block;color:#c8cbe0;font-size:12px;margin:12px 0 8px}.field,textarea,select{width:100%;border:1px solid var(--line);background:#090b13;color:white;border-radius:12px;padding:13px;outline:none}.field:focus,textarea:focus,select:focus{border-color:#9b6cff}.field::placeholder,textarea::placeholder{color:#686e86}textarea{resize:vertical;min-height:135px;line-height:1.9}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}.output{display:none;margin-top:18px;border:1px solid #9b6cff44;background:#9b6cff0b;border-radius:13px;padding:17px;line-height:2;color:#e5e3f5;white-space:pre-wrap}.output.show{display:block}.output small{display:block;color:#b99aff;margin-bottom:8px}.note{font-size:11px;color:#9298b0;margin-top:12px;line-height:1.8}.chatbox{height:245px;overflow:auto;background:#090b13;border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:12px}.bubble{max-width:85%;padding:11px 14px;border-radius:13px;margin:8px 0;font-size:13px;line-height:1.9}.bot{background:#9b6cff18;border:1px solid #9b6cff2b}.user{background:#1b3440;border:1px solid #54d9e833;margin-right:auto}.chat-entry{display:flex;gap:9px}.chat-entry input{flex:1;min-width:0}.chat-entry button{white-space:nowrap}
+footer{border-top:1px solid #ffffff12;margin-top:70px;padding:25px 0 35px;color:var(--muted);font-size:11px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.foot strong{color:#d8c9ff;letter-spacing:2px}
+@media(max-width:800px){.tools{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}.hero{padding-top:60px}}@media(max-width:540px){.shell{padding:0 15px}.tools{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.hero h1{letter-spacing:2px}.workspace{padding:17px}.hero p{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="shell nav">
+<a class="brand" href="#"><span class="logo">R</span> RESPAWN</a>
+<nav class="navlinks"><a href="#tools">ابزارها</a><a href="#studio">فضای کار</a><a href="#about">درباره پروژه</a></nav>
+<span class="status">● نسخه نمایشی آنلاین</span>
+</div></header>
+<main class="shell">
+<section class="hero">
+<div class="eyebrow"><span class="pulse"></span> نسل تازه‌ای از ابزارهای هوشمند</div>
+<h1>RESPAWN</h1>
+<p>ایده‌هایت را روشن کن، سریع‌تر یاد بگیر و خلاقیتت را به مرحله بعد ببر. ابزارهای هوشمند در یک فضای ساده و مدرن.</p>
+<div class="hero-actions"><button class="btn btn-primary" onclick="document.querySelector('#studio').scrollIntoView({behavior:'smooth'})">شروع تجربه ↙</button><button class="btn btn-ghost" onclick="document.querySelector('#tools').scrollIntoView({behavior:'smooth'})">مشاهده ابزارها</button></div>
+</section>
+<section id="tools">
+<div class="section-head"><div><h2>ابزارهای RESPawn</h2><p>یک ابزار را انتخاب کن و از فضای کار استفاده کن.</p></div><span class="tag">۶ ابزار</span></div>
+<div class="tools">
+<article class="tool" style="--glow:#9b6cff"><div class="tool-icon">✦</div><h3>دستیار هوشمند</h3><p>برای پرسش‌ها، ایده‌ها و توضیح موضوعات مختلف.</p><button onclick="choose('chat')">باز کردن ابزار ←</button></article>
+<article class="tool" style="--glow:#54d9e8"><div class="tool-icon">✍️</div><h3>نویسنده متن</h3><p>ساخت پیش‌نویس برای معرفی، مقاله و متن‌های کوتاه.</p><button onclick="choose('write')">باز کردن ابزار ←</button></article>
+<article class="tool" style="--glow:#f16ac7"><div class="tool-icon">🌍</div><h3>مترجم</h3><p>ترجمه سریع متن بین فارسی و انگلیسی با نمونه نمایشی.</p><button onclick="choose('translate')">باز کردن ابزار ←</button></article>
+<article class="tool" style="--glow:#8bdb9b"><div class="tool-icon">📚</div><h3>یار آموزشی</h3><p>توضیح ساده مفاهیم درسی و ساختن مثال آموزشی.</p><button onclick="choose('study')">باز کردن ابزار ←</button></article>
+<article class="tool" style="--glow:#e8bc69"><div class="tool-icon">💡</div><h3>ایده‌پرداز</h3><p>پیشنهاد ایده برای پروژه، محتوا و کارهای خلاقانه.</p><button onclick="choose('ideas')">باز کردن ابزار ←</button></article>
+<article class="tool" style="--glow:#72a7ff"><div class="tool-icon">🎮</div><h3>دنیای گیم</h3><p>ایده‌ برای بازی، داستان و طراحی مراحل بازی.</p><button onclick="choose('game')">باز کردن ابزار ←</button></article>
+</div></section>
+<section class="workspace" id="studio">
+<div class="workspace-top"><h2>فضای کار هوشمند</h2><span class="tag">تعامل‌پذیر</span></div>
+<div class="tabs">
+<button class="tab active" data-tab="chat" onclick="choose('chat')">دستیار</button>
+<button class="tab" data-tab="write" onclick="choose('write')">نویسنده</button>
+<button class="tab" data-tab="translate" onclick="choose('translate')">مترجم</button>
+<button class="tab" data-tab="study" onclick="choose('study')">آموزش</button>
+<button class="tab" data-tab="ideas" onclick="choose('ideas')">ایده‌پرداز</button>
+<button class="tab" data-tab="game" onclick="choose('game')">گیم</button>
+</div>
+<div id="chatPanel">
+<div class="chatbox" id="chatbox"><div class="bubble bot">سلام! به RESPawn خوش آمدی. من در نسخه نمایشی هستم. یک پیام بنویس تا نمونه پاسخ را ببینی.</div></div>
+<div class="chat-entry"><input class="field" id="chatInput" placeholder="پیامت را بنویس..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn btn-primary" onclick="sendChat()">ارسال</button></div>
+</div>
+<div id="formPanel" style="display:none">
+<label class="field-label" id="promptLabel" for="promptInput">موضوع یا متن</label>
+<textarea id="promptInput" placeholder="اینجا بنویس..."></textarea>
+<div class="form-row">
+<div><label class="field-label" for="tone">سبک خروجی</label><select id="tone"><option>ساده و روان</option><option>رسمی</option><option>خلاقانه</option><option>کوتاه و خلاصه</option></select></div>
+<div><label class="field-label" for="lang">زبان</label><select id="lang"><option>فارسی</option><option>انگلیسی</option></select></div>
+</div>
+<button class="btn btn-primary" style="margin-top:15px" onclick="runTool()">اجرا کردن ابزار ✦</button>
+<div class="output" id="output"><small>خروجی نمایشی</small><span id="outputText"></span></div>
+</div>
+<p class="note">توجه: این نسخه، نمونه اولیه رابط کاربری است. پاسخ‌های ابزارها نمایشی و مبتنی بر الگوهای داخل مرورگر هستند؛ برای پاسخ واقعی هوش مصنوعی باید در مرحله بعد یک API امن به سرور متصل شود.</p>
+</section>
+<section id="about" class="section-head" style="margin-top:45px"><div><h2>یک شروع دوباره برای ایده‌های بزرگ</h2><p>RESPAWN یک پروژه مستقل برای گردآوری ابزارهای هوشمند در یک محیط ساده و جذاب است.</p></div></section>
+</main>
+<footer><div class="shell foot"><span><strong>RESPAWN</strong> · Restart your mind. Redefine the future.</span><span>ساخته‌شده برای یادگیری و خلاقیت · 2026</span></div></footer>
+<script>
+let current='chat';
+const titles={write:'موضوع یا توضیح متنی که می‌خواهی نوشته شود',translate:'متنی که می‌خواهی ترجمه شود',study:'موضوع درسی یا پرسش آموزشی',ideas:'موضوعی که برای آن ایده می‌خواهی',game:'ژانر یا ایده بازی مورد علاقه‌ات'};
+function choose(name){
+ current=name;
+ document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===name));
+ document.getElementById('chatPanel').style.display=name==='chat'?'block':'none';
+ document.getElementById('formPanel').style.display=name==='chat'?'none':'block';
+ document.getElementById('promptLabel').textContent=titles[name]||'موضوع';
+ document.getElementById('promptInput').placeholder=titles[name]||'اینجا بنویس...';
+ document.getElementById('output').classList.remove('show');
+ document.getElementById('studio').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function sendChat(){
+ const input=document.getElementById('chatInput'),v=input.value.trim();if(!v)return;
+ addBubble(v,'user');input.value='';
+ setTimeout(()=>addBubble('این یک پاسخ نمونه از نسخه نمایشی RESPawn است. برای دریافت پاسخ دقیق و زنده، باید موتور هوش مصنوعی از طریق یک API امن به این سایت متصل شود. پرسش شما: «'+v+'»','bot'),350);
+}
+function addBubble(text,kind){const b=document.createElement('div');b.className='bubble '+kind;b.textContent=text;const box=document.getElementById('chatbox');box.appendChild(b);box.scrollTop=box.scrollHeight;}
+function runTool(){
+ const value=document.getElementById('promptInput').value.trim();if(!value){alert('لطفاً ابتدا متن یا موضوع را وارد کن.');return;}
+ const tone=document.getElementById('tone').value,lang=document.getElementById('lang').value;
+ let result='';
+ if(current==='translate') result=lang==='انگلیسی'?'Demo translation: '+value:'ترجمه نمایشی فارسی: '+value;
+ if(current==='write') result='پیش‌نویس نمایشی با سبک «'+tone+'» درباره «'+value+'»:\n\nاین متن یک نمونه اولیه است. در نسخه متصل به هوش مصنوعی، یک متن کامل و متناسب با موضوع شما تولید خواهد شد.';
+ if(current==='study') result='راهنمای یادگیری درباره «'+value+'»:\n\n۱. ابتدا تعریف موضوع را یاد بگیر.\n۲. یک مثال ساده حل کن.\n۳. نکته‌های اصلی را مرور کن.\n\nاین پاسخ نمونه است و برای توضیح دقیق‌تر باید API هوش مصنوعی متصل شود.';
+ if(current==='ideas') result='سه مسیر پیشنهادی برای «'+value+'»:\n\n۱. ساخت یک نسخه ساده و قابل آزمایش.\n۲. اضافه کردن ویژگی منحصربه‌فرد.\n۳. طراحی یک تجربه جذاب برای کاربران.\n\nاین‌ها پیشنهادهای نمونه‌اند.';
+ if(current==='game') result='طرح اولیه بازی برای «'+value+'»:\n\n• یک هدف اصلی مشخص کن.\n• برای بازیکن چالش‌های مرحله‌ای بساز.\n• داستان و فضای بصری هماهنگ انتخاب کن.\n\nاین خروجی نمایشی است.';
+ document.getElementById('outputText').textContent=result;
+ document.getElementById('output').classList.add('show');
+}
+</script>
+</body>
+</html>
